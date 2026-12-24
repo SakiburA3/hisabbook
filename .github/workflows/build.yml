@@ -1,5 +1,7 @@
 name: Build APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,3 +25,6 @@ jobs:
       - if: env.KEYSTORE_BASE64 != ''
         uses: actions/upload-artifact@v4
         with: { name: HisabBook-AAB, path: app/build/outputs/bundle/release/app-release.aab }
+      - run: gh release create "build-${{ github.run_number }}" app/build/outputs/apk/debug/app-debug.apk
+        env:
+          GH_TOKEN: ${{ github.token }}
